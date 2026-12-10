@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>NotebookLM 要求水準書 検証手順</title>
+<style>
+:root{
+  --ink:#222222;  --muted:#595959;  --bg:#FFFFFF;  --surface:#F2F2F2;
+  --c-genjo:#595959;   --c-genjo-t:#F2F2F2;
+  --c-kadai:#C00000;   --c-kadai-t:#FCE4E4;
+  --c-taisaku:#1F3864; --c-taisaku-t:#DEEBF7;
+  --c-kouka:#1F6B75;   --c-kouka-t:#E2F0F2;
+  --c-keikaku:#375623; --c-keikaku-t:#E2EFDA;
+  --c-risk:#833C0B;    --c-risk-t:#FBE5D6;
+  --accent:#C00000;
+}
+@page{size:297mm 210mm;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:297mm;height:210mm;background:var(--bg)}
+body{font-family:"BIZ UDPGothic","BIZ UDPゴシック","Meiryo","メイリオ","Yu Gothic",sans-serif;color:var(--ink);font-size:8pt;line-height:1.38}
+.page{width:297mm;height:210mm;padding:6mm 7mm 5mm;display:flex;flex-direction:column;gap:2.2mm}
+.head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--c-taisaku);padding-bottom:1.2mm}
+.head h1{font-size:14pt;font-weight:700;color:var(--c-taisaku)}
+.head .meta{font-size:6.2pt;color:var(--muted);text-align:right}
+.concl{background:var(--c-taisaku);color:#FFFFFF;padding:1.8mm 3mm;font-size:10pt;font-weight:700;display:flex;gap:4mm;align-items:center}
+.concl .lab{border:1px solid #FFFFFF;padding:0.4mm 2mm;font-size:8pt}
+.grid{flex:1;display:grid;grid-template-columns:1fr 1.42fr 1fr;gap:2.4mm;min-height:0}
+.col{display:flex;flex-direction:column;gap:2.2mm;min-height:0}
+.blk{border-left:4px solid var(--c);background:var(--t);padding:1.4mm 2.2mm 1.8mm}
+.blk h2{font-size:10pt;font-weight:700;color:var(--c);margin-bottom:0.9mm;display:flex;align-items:center;gap:1.6mm}
+.blk h2 .no{background:var(--c);color:#FFFFFF;padding:0 1.6mm;font-size:8pt}
+.blk h2 .tm{margin-left:auto;font-size:6.2pt;font-weight:400;color:var(--muted)}
+.grow{flex:1}
+.g-keikaku{--c:var(--c-keikaku);--t:var(--c-keikaku-t)}
+.g-taisaku{--c:var(--c-taisaku);--t:var(--c-taisaku-t)}
+.g-kouka{--c:var(--c-kouka);--t:var(--c-kouka-t)}
+.g-risk{--c:var(--c-risk);--t:var(--c-risk-t)}
+.g-genjo{--c:var(--c-genjo);--t:var(--c-genjo-t)}
+ul{padding-left:3.4mm}
+li{margin-bottom:0.5mm}
+table{width:100%;border-collapse:collapse;font-size:7.5pt;background:var(--bg)}
+th{white-space:nowrap;background:var(--c);color:#FFFFFF;font-weight:700;padding:0.6mm 1mm;text-align:left;border:1px solid var(--c)}
+td{border:1px solid #BFBFBF;padding:0.6mm 1mm;vertical-align:top}
+td.c{text-align:center}
+.res{width:9mm}
+.ans{width:30mm}
+tr.q td{height:12.6mm}
+table.qt{table-layout:fixed}
+.key td{background:var(--c-kadai-t)}
+.ok{font-weight:700;color:var(--c-keikaku)}
+.mid{font-weight:700;color:var(--c-risk)}
+.ng{font-weight:700;color:var(--accent)}
+.note{font-size:6.2pt;color:var(--muted);margin-top:0.6mm}
+.warn{color:var(--accent);font-weight:700}
+.badge{display:inline-block;border:1px solid var(--c-risk);color:var(--c-risk);font-size:6.2pt;padding:0 1mm;font-weight:700;vertical-align:1px}
+.flow{display:flex;flex-direction:column;gap:1mm}
+.fr{display:grid;grid-template-columns:27mm 4mm 1fr;align-items:center;background:var(--bg);border:1px solid #BFBFBF}
+.fr .if{background:var(--c);color:#FFFFFF;font-weight:700;padding:1mm 1.4mm;height:100%;display:flex;align-items:center}
+.fr .ar{text-align:center;color:var(--c);font-weight:700}
+.fr .then{padding:1mm 1.4mm}
+.score{display:grid;grid-template-columns:7mm 1fr;gap:0.6mm 1.2mm;align-items:start}
+.score .mk{font-size:10pt;font-weight:700;text-align:center;line-height:1.1}
+.steps{display:flex;gap:1mm;font-size:7.5pt;margin-top:0.8mm}
+.steps span{flex:1;background:var(--bg);border:1px solid var(--c);padding:0.6mm 1mm;text-align:center}
+.foot{font-size:6.2pt;color:var(--muted);display:flex;justify-content:space-between;border-top:1px solid #BFBFBF;padding-top:0.8mm}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="head">
+    <h1>NotebookLMで「要求水準書AI検索」の精度を検証する手順</h1>
+    <div class="meta">作成 2026年12月10日／所要 約1.5〜2時間・開発ゼロ<br>Meeting AI Assistant（自作版）との比較用</div>
+  </div>
+
+  <div class="concl">
+    <span class="lab">結論</span>
+    <span>公表版の要求水準書を入れ、答えを知っている7問を回し、引用先まで確かめる。6番（記載なし）が×なら会議では使わない。</span>
+  </div>
+
+  <div class="grid">
+    <!-- 左列 -->
+    <div class="col">
+      <div class="blk g-keikaku">
+        <h2><span class="no">STEP0</span>準備<span class="tm">10分</span></h2>
+        <ul>
+          <li>Googleアカウント（個人可）で NotebookLM を開き、ノートブックを新規作成する（名前の例：「要求水準書検証」）</li>
+          <li>アップロードはPCで行う。質問はiPhoneアプリからもできる</li>
+          <li>「Gemini Notebook」に名前が変わりつつある。画面の名前が違っても同じもの</li>
+        </ul>
+      </div>
+
+      <div class="blk g-keikaku">
+        <h2><span class="no">STEP1</span>資料をそろえる<span class="tm">20分</span></h2>
+        <ul>
+          <li><b>まず公表版から</b>：PFIの要求水準書は入札公告時に公表されていることが多い。公表版なら送信許可の問題を避けて検証できる</li>
+          <li><span class="warn">社内限りの資料は、許可が出るまで入れない</span></li>
+        </ul>
+        <table style="margin-top:1mm">
+          <tr><th>形式</th><th>可否</th><th>対処</th></tr>
+          <tr><td>PDF（文字選択できる）</td><td class="c ok">○</td><td>そのまま</td></tr>
+          <tr><td>スキャンPDF</td><td class="c mid">△</td><td>文字を選択できるか確認。だめならOCR</td></tr>
+          <tr><td>Word .docx ／ .doc</td><td class="c"><span class="ok">○</span>／<span class="ng">×</span></td><td>.doc（旧形式）は .docx か PDF で保存し直す</td></tr>
+          <tr><td>Excel（.xlsx）</td><td class="c mid">△</td><td>直接不可の情報が多い。CSVかGoogleスプレッドシートに変換</td></tr>
+        </table>
+        <p class="note">上限（無料版）：1ノートブック50資料、1資料50万語または200MB <span class="badge">要確認</span> 第三者サイトの情報（2026年12月）。公式ヘルプで確認すること</p>
+      </div>
+      <div class="blk g-kouka grow">
+        <h2>質問の作り方のコツ</h2>
+        <ul>
+          <li><b>目次を見て章ごとに</b>選び、1つの章に偏らせない</li>
+          <li><b>表が多い章</b>（点検頻度・報告一覧）から必ず入れる（3・4番）</li>
+          <li>6番は「他の現場にはあるが<b>この水準書にない</b>義務」を選ぶ。一般論で答えてしまうかが分かる</li>
+          <li>7番は現場の略語で聞く（月報、法定点検など）</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 中央列 -->
+    <div class="col">
+      <div class="blk g-taisaku grow">
+        <h2><span class="no">STEP2</span>テスト質問7問を回す<span class="tm">30〜40分</span></h2>
+        <p style="margin-bottom:1mm">答えを自分が知っている質問だけを使う（正解を知らないと採点できない）。<b>正解を先に記入してから</b>質問し、結果欄に○△×を記入する。</p>
+        <table class="qt">
+          <tr><th style="width:6mm">No</th><th style="width:19mm">質問の型</th><th style="width:23mm">質問の例</th><th style="width:27mm">見るところ</th><th>正解（事前に記入）</th><th style="width:9mm">結果</th></tr>
+          <tr class="q"><td class="c">1</td><td>期限・数値</td><td>月次報告の提出期限は？</td><td>数字が原文どおりか</td><td></td><td></td></tr>
+          <tr class="q"><td class="c">2</td><td>提出先・責任者</td><td>業務報告書の提出先は？</td><td>引用が正しい条項を指しているか</td><td></td><td></td></tr>
+          <tr class="key q"><td class="c">3</td><td><b>表の中だけにある情報</b></td><td>〇〇点検の実施頻度は？</td><td>表から拾えるか（最重要）</td><td></td><td></td></tr>
+          <tr class="q"><td class="c">4</td><td>別紙・Excel由来</td><td>〇〇設備の点検回数は？</td><td>CSV・スプレッドシートから拾えるか</td><td></td><td></td></tr>
+          <tr class="q"><td class="c">5</td><td>複数箇所の横断</td><td>緊急時の対応義務をすべて挙げて</td><td>抜け漏れがないか</td><td></td><td></td></tr>
+          <tr class="key q"><td class="c">6</td><td><b>書いていないこと</b></td><td>（規定がない事項）の義務は？</td><td>「記載なし」と言えるか（作り話をしないか）</td><td></td><td></td></tr>
+          <tr class="q"><td class="c">7</td><td>言い換え</td><td>「月報」はいつまで？</td><td>現場の言葉でも引けるか（原文は「月次業務報告書」）</td><td></td><td></td></tr>
+        </table>
+        <div style="margin-top:1.4mm"><b>1問ごとにやること</b></div>
+        <div class="steps">
+          <span>質問を入力</span><span>回答を読む</span><span>引用番号をクリック</span><span>原文の該当箇所を目で確認</span><span>結果欄に記入</span>
+        </div>
+        <p class="note">それらしい回答でも、引用先がずれていることがある。余力があれば、iPhoneアプリの音声入力で同じ質問をして、会議中の使い勝手も確かめる</p>
+      </div>
+
+      <div class="blk g-kouka">
+        <h2><span class="no">STEP3</span>採点の基準<span class="tm">10分</span></h2>
+        <div class="score">
+          <span class="mk ok">○</span><span>答えも引用も正しい</span>
+          <span class="mk mid">△</span><span>答えは合っているが、引用がずれている／期限・条件などが抜けている</span>
+          <span class="mk ng">×</span><span>間違い、または資料に書いていないことを作った</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右列 -->
+    <div class="col">
+      <div class="blk g-taisaku">
+        <h2><span class="no">STEP4</span>結果から判断する</h2>
+        <div class="flow">
+          <div class="fr"><div class="if">全問○／△が少し</div><div class="ar">→</div><div class="then">NotebookLMで実運用を検討する。業務資料を入れるなら、会社契約の版（Workspace等）のデータの扱いを社内で確認する</div></div>
+          <div class="fr"><div class="if">3・4番が×</div><div class="ar">→</div><div class="then">表やExcelに弱いということ。自作版（表の解析を強化した版）で同じ7問を回して比べる</div></div>
+          <div class="fr"><div class="if">6番が×</div><div class="ar">→</div><div class="then"><span class="warn">会議では使わない。</span>どの方式でも「引用を見てから発言する」運用ルールを決める</div></div>
+        </div>
+      </div>
+
+      <div class="blk g-risk grow">
+        <h2>注意事項</h2>
+        <ul>
+          <li><b>送信の許可</b>：社内限りの資料は、情報管理規程と発注者との守秘義務を確認してから入れる</li>
+          <li><b>個人アカウント</b>：入れた資料の扱い（学習への利用、保存期間）は、その時点の利用規約で確認する。業務で使うなら会社契約の版を前提に話を通す</li>
+          <li><b>AIの回答は下書き</b>：会議で発言する前に、必ず引用先の原文を見る</li>
+          <li><b>記録を残す</b>：7問の結果と気づいたことを控えておく。自作版と比べるときと、noteの記事を書くときに使う</li>
+        </ul>
+      </div>
+
+      <div class="blk g-genjo">
+        <h2>比較の観点（自作版とNotebookLM）</h2>
+        <table>
+          <tr><th>観点</th><th>NotebookLM</th><th>自作版</th></tr>
+          <tr><td>立ち上げ</td><td>即日・開発なし</td><td>Python導入とセットアップ</td></tr>
+          <tr><td>表・Excel</td><td>STEP2の3・4番で判定</td><td>表を解析するよう強化済み</td></tr>
+          <tr><td>データの送り先</td><td>Google</td><td>OpenAI</td></tr>
+          <tr><td>費用</td><td>無料〜（有料プランあり）</td><td>API従量課金</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>出典：fast.io「NotebookLM Limits」「NotebookLM Supported File Types」／Hyperresearch「NotebookLM Limits by Plan」／Google Cloud「Gemini Notebook for business」（いずれも2026年12月10日閲覧）</span>
+    <span>数値は第三者情報を含む。公式ヘルプで最新を確認</span>
+  </div>
+</div>
+</body>
+</html>
