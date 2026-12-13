@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>覚えられないときは、量より「やり方」を変える</title>
+<style>
+:root{
+  --ink:#222222; --muted:#595959; --bg:#FFFFFF; --surface:#F2F2F2;
+  --c-taisaku:#1F3864; --c-taisaku-t:#DEEBF7;
+  --c-kadai:#C00000; --c-kadai-t:#FCE4E4;
+  --c-keikaku:#375623; --c-keikaku-t:#E2EFDA;
+  --accent:#C00000;
+}
+@page{size:297mm 210mm;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:297mm;height:210mm}
+body{font-family:"BIZ UDPGothic","BIZ UDPゴシック","Meiryo","メイリオ","Yu Gothic",sans-serif;color:var(--ink);font-size:11pt;line-height:1.45}
+.page{width:297mm;height:210mm;padding:7mm 8mm 6mm;display:flex;flex-direction:column;gap:3mm}
+b{font-weight:700}
+
+.top{display:flex;align-items:flex-end;justify-content:space-between;border-bottom:3px solid var(--c-taisaku);padding-bottom:1.5mm}
+.top h1{font-size:20pt;font-weight:700;color:var(--c-taisaku);line-height:1.2}
+.top p{font-size:11pt;color:var(--muted)}
+
+.grid{flex:1;display:grid;grid-template-columns:1.15fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:3mm;min-height:0}
+.blk{background:var(--c-taisaku-t);border-left:4px solid var(--c-taisaku);padding:2.5mm 3.5mm;display:flex;flex-direction:column;gap:1.5mm;min-height:0}
+.blk h2{font-size:14pt;font-weight:700;color:var(--c-taisaku);display:flex;align-items:center;gap:2mm;line-height:1.25}
+.num{display:inline-flex;align-items:center;justify-content:center;width:8mm;height:8mm;background:var(--c-taisaku);color:#FFFFFF;font-size:14pt;border-radius:2px;flex:0 0 auto}
+.lead{font-weight:700}
+.row{display:flex;gap:2mm;align-items:flex-start}
+.ok,.ng{flex:0 0 auto;font-size:11pt;font-weight:700;color:#FFFFFF;padding:0 1.6mm;border-radius:2px;line-height:1.5}
+.ok{background:var(--c-keikaku)}
+.ng{background:var(--accent)}
+.ex{background:var(--bg);padding:1.5mm 2.5mm;border-radius:2px}
+.flow{display:flex;align-items:center;gap:1.5mm;flex-wrap:wrap}
+.flow span{background:var(--bg);padding:1mm 2mm;border-radius:2px;font-weight:700}
+.flow i{font-style:normal;color:var(--c-taisaku);font-weight:700}
+.big{color:var(--c-taisaku);text-decoration:underline}
+.sched{display:grid;grid-template-columns:auto 1fr;gap:1mm 2.5mm;align-items:center}
+.sched .t{background:var(--c-taisaku);color:#FFFFFF;font-weight:700;padding:0.5mm 2mm;border-radius:2px;text-align:center}
+ul.ck{list-style:none;display:flex;flex-direction:column;gap:1mm}
+ul.ck li{background:var(--bg);padding:0.8mm 2.5mm;border-radius:2px}
+ul.ck li::before{content:"□ ";font-weight:700;color:var(--c-taisaku)}
+.b1{grid-row:1 / span 2}
+.start{background:var(--c-taisaku);color:#FFFFFF;padding:2.5mm 4mm;font-size:14pt;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.start small{font-size:11pt;font-weight:400}
+.src{font-size:11pt;color:var(--muted);line-height:1.3}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="top">
+    <div>
+      <h1>覚えられないときは、量より「やり方」を変える</h1>
+      <p>資格勉強（ビル管・衛生管理者など）で使う、科学的な暗記法5つ</p>
+    </div>
+  </div>
+
+  <div class="grid">
+
+    <div class="blk b1">
+      <h2><span class="num">1</span>見ずに答える＝小テスト</h2>
+      <p class="lead">何回「見たか」ではなく、何回「見ずに思い出したか」。</p>
+      <div class="row"><span class="ng">NG</span><span>テキストを何周も読む<br>（見慣れただけで「覚えた」と勘違いする）</span></div>
+      <div class="row"><span class="ok">OK</span><span>答えを隠して、声に出すか紙に書く</span></div>
+      <div class="ex">
+        <b>例：ビル管の空気環境</b><br>
+        問「CO2の基準は？」→ 隠して答える<br>
+        答「1,000ppm以下」→ ○か×をつける
+      </div>
+      <div class="ex">
+        <b>テスト後に一言で説明</b><br>
+        「CO2が高い＝換気が足りていない目安」<br>
+        説明できれば本当に覚えている
+      </div>
+      <p>読み返すより思い出す方が、時間がたっても残りやすい（検索練習）。</p>
+    </div>
+
+    <div class="blk">
+      <h2><span class="num">2</span>×だけやり直す</h2>
+      <div class="flow"><span>20問テスト</span><i>→</i><span class="big">×5問</span><i>→</i><span>5問だけ確認</span><i>→</i><span>再テスト</span><i>→</i><span class="big">×2問</span><i>→</i><span>2問だけ</span></div>
+      <div class="row"><span class="ng">NG</span><span>不安で20問全部を最初から</span></div>
+      <p>もう覚えた15問に時間を使わない。</p>
+      <div class="ex">暗記シートなら「状態＝要復習」で<br>フィルタするだけで×が残る</div>
+    </div>
+
+    <div class="blk">
+      <h2><span class="num">3</span>まず「つまり何のため？」</h2>
+      <p>2回続けて×なら、回数を増やす前に意味を確認する。</p>
+      <div class="ex">「湿度40〜70%」<br>→ 乾燥（感染・静電気）と<br>　 カビ・ダニの両方を防ぐ</div>
+      <div class="ex">「残留塩素 0.1mg/L以上」<br>→ 蛇口の先まで消毒が<br>　 効いているかの確認</div>
+    </div>
+
+    <div class="blk">
+      <h2><span class="num">4</span>やる場面を決める</h2>
+      <div class="sched">
+        <span class="t">通勤</span><span>新しい問題を10問</span>
+        <span class="t">昼休み</span><span>朝の×だけテスト</span>
+        <span class="t">寝る前</span><span>今日の3問を見ずに言う</span>
+      </div>
+      <div class="row"><span class="ng">NG</span><span>「時間があったらやる」</span></div>
+    </div>
+
+    <div class="blk">
+      <h2><span class="num">5</span>増やす前に1つ変える</h2>
+      <p>3周してダメなら、4周目の前に確認：</p>
+      <ul class="ck">
+        <li>見るだけになっていないか</li>
+        <li>×に絞れているか</li>
+        <li>意味がわかっているか</li>
+        <li>時間がバラバラになっていないか</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="start">
+    <span>今日からこれだけ：覚えたものを、本を閉じて3問だけ自分に出す</span>
+    <small>答えられなかった所だけ、もう一度見る</small>
+  </div>
+
+  <p class="src">出典：エド（@edward_toeic）X記事「ニート医師の井たくまに学ぶ、科学的暗記法5選」（2026年11月27日）を資格勉強向けに再構成。数値は受験年度の公式テキスト・最新法令で確認すること。</p>
+
+</div>
+</body>
+</html>
