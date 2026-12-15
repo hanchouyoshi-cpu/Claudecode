@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>報告・説明の型</title>
+<style>
+:root{
+  --ink:#222222;  --muted:#595959;  --bg:#FFFFFF;  --surface:#F2F2F2;
+  --c-genjo:#595959;   --c-genjo-t:#F2F2F2;
+  --c-kadai:#C00000;   --c-kadai-t:#FCE4E4;
+  --c-taisaku:#1F3864; --c-taisaku-t:#DEEBF7;
+  --c-kouka:#1F6B75;   --c-kouka-t:#E2F0F2;
+  --c-keikaku:#375623; --c-keikaku-t:#E2EFDA;
+  --c-risk:#833C0B;    --c-risk-t:#FBE5D6;
+  --accent:#C00000;
+}
+@page{size:297mm 210mm;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:297mm;height:210mm}
+body{font-family:"BIZ UDPGothic","BIZ UDPゴシック","Meiryo","メイリオ","Yu Gothic",sans-serif;color:var(--ink);background:var(--bg);font-size:8pt;line-height:1.42}
+.page{width:297mm;height:210mm;padding:6mm 7mm 5mm;display:flex;flex-direction:column;gap:2.2mm}
+.head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--c-taisaku);padding-bottom:1mm}
+.head h1{font-size:14pt;color:var(--c-taisaku)}
+.head .meta{font-size:6.2pt;color:var(--muted);text-align:right}
+.concl{background:var(--c-taisaku);color:#fff;padding:1.8mm 3mm;font-size:10pt;font-weight:700;border-radius:2px}
+.concl b{font-size:10pt}
+.grid{flex:1;display:grid;grid-template-columns:1.08fr 1fr 0.95fr;gap:2.4mm;min-height:0}
+.col{display:flex;flex-direction:column;gap:2.2mm;min-height:0}
+.card{border-left:4px solid;padding:1.4mm 2.2mm 1.6mm;border-radius:2px}
+.col>.card:last-child{flex:1}
+.card h2{font-size:10pt;margin-bottom:0.9mm;display:flex;align-items:center;gap:1.5mm}
+.card h2 .no{display:inline-block;color:#fff;font-size:8pt;padding:0 1.4mm;border-radius:2px}
+.taisaku{border-color:var(--c-taisaku);background:var(--c-taisaku-t)} .taisaku h2{color:var(--c-taisaku)} .taisaku .no{background:var(--c-taisaku)}
+.kouka{border-color:var(--c-kouka);background:var(--c-kouka-t)} .kouka h2{color:var(--c-kouka)} .kouka .no{background:var(--c-kouka)}
+.keikaku{border-color:var(--c-keikaku);background:var(--c-keikaku-t)} .keikaku h2{color:var(--c-keikaku)} .keikaku .no{background:var(--c-keikaku)}
+.kadai{border-color:var(--c-kadai);background:var(--c-kadai-t)} .kadai h2{color:var(--c-kadai)} .kadai .no{background:var(--c-kadai)}
+.risk{border-color:var(--c-risk);background:var(--c-risk-t)} .risk h2{color:var(--c-risk)} .risk .no{background:var(--c-risk)}
+.genjo{border-color:var(--c-genjo);background:var(--c-genjo-t)} .genjo h2{color:var(--c-genjo)}
+ul{padding-left:3.6mm} li{margin-bottom:0.3mm}
+.steps{display:flex;flex-direction:column;gap:1mm}
+.step{display:grid;grid-template-columns:17mm 1fr;background:#fff;border:1px solid var(--c-taisaku)}
+.step .k{background:var(--c-taisaku);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center;padding:0.8mm;font-size:8pt;line-height:1.25}
+.step .v{padding:0.8mm 1.6mm}
+.arrow{text-align:center;color:var(--c-taisaku);font-size:7.5pt;line-height:1;margin:-0.4mm 0}
+table{border-collapse:collapse;width:100%;font-size:7.5pt;background:#fff}
+th,td{border:1px solid #BFBFBF;padding:0.6mm 1.2mm;vertical-align:top;text-align:left}
+th{background:var(--surface);font-weight:700;white-space:nowrap}
+.kouka th.h{background:var(--c-kouka);color:#fff}
+.keikaku th.h{background:var(--c-keikaku);color:#fff}
+.flow{font-weight:700;color:var(--c-taisaku)}
+.ex{background:#fff;border:1px dashed var(--muted);padding:0.9mm 1.6mm;font-size:7.5pt;margin-top:1mm}
+.ex .lb{font-weight:700;color:var(--muted)}
+.tag{display:inline-block;font-size:6.2pt;font-weight:700;padding:0 1mm;border-radius:2px;border:1px solid var(--muted);color:var(--muted);background:#fff;vertical-align:1px}
+.red{color:var(--accent);font-weight:700}
+.chk li{list-style:none;margin-left:-3.6mm}
+.chk li::before{content:"□ ";font-weight:700;color:var(--c-risk)}
+.note{font-size:6.2pt;color:var(--muted)}
+.foot{font-size:6.2pt;color:var(--muted);display:flex;justify-content:space-between;border-top:1px solid #BFBFBF;padding-top:0.8mm}
+.ng li{margin-bottom:0.5mm}
+.ng b{color:var(--ink)}
+.memo{display:grid;grid-template-columns:1fr 5mm 1fr;align-items:stretch;font-size:7.5pt}
+.memo>div{background:#fff;border:1px solid #BFBFBF;padding:0.8mm 1.4mm}
+.memo .ar{background:none;border:none;display:flex;align-items:center;justify-content:center;color:var(--c-genjo);font-weight:700}
+.skel{background:#fff;border:1px solid #BFBFBF;padding:1mm 1.6mm;font-size:7.5pt;line-height:1.45}
+.ai{background:#fff;border:1px solid #BFBFBF;padding:1mm 1.6mm;font-size:7.5pt}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="head">
+    <h1>報告・説明の型　― メール・口頭・対面で共通 ―</h1>
+    <div class="meta">建物維持管理 現場マネージャー用／作成 2026年12月15日</div>
+  </div>
+
+  <div class="concl">結論：伝える前に「①書き出す → ②目的を1つ決める → ③相手が開ける順に並べる」。情報の量ではなく、相手が<b>判断・行動できる形</b>で渡す。</div>
+
+  <div class="grid">
+    <!-- 列1 -->
+    <div class="col">
+      <div class="card taisaku">
+        <h2><span class="no">基本</span>伝える前の3ステップ</h2>
+        <div class="steps">
+          <div class="step"><div class="k">①<br>書き出す</div><div class="v">頭の中だけで組み立てない。雑な単語メモ・箇条書きでよいので一度外に出し、<b>論点／ノイズ／重要</b>に仕分ける。口頭なら話す前の30秒で単語3つ。</div></div>
+          <div class="arrow">▼</div>
+          <div class="step"><div class="k">②<br>目的を<br>決める</div><div class="v">この報告で相手に何を持ち帰ってほしいかを1つに絞る。決まらないまま書くと、背景・経緯・懸念を全部盛りにした<b>過積載</b>になる。</div></div>
+          <div class="arrow">▼</div>
+          <div class="step"><div class="k">③<br>並べ<br>替える</div><div class="v">自分が話しやすい順（時系列）ではなく、<b>相手が理解しやすい順</b>にする。順番は②の目的で決まる（下の表）。</div></div>
+        </div>
+      </div>
+      <div class="card genjo">
+        <h2>①書き出しメモの例 <span class="tag">例</span></h2>
+        <div class="memo">
+          <div><b>雑に出す（順不同）</b><br>漏水／B1機械室／朝の巡回で発見／応急済／業者 明日AM／費用どっち持ち？／前回も同じ系統／テナント影響なし</div>
+          <div class="ar">▶</div>
+          <div><b>仕分ける</b><br><b>重要</b>：費用負担の判断が要る<br><b>論点</b>：応急済・本復旧は明日<br><b>ノイズ</b>：発見までの細かい経緯<br><b>補足</b>：前回も同じ系統（根拠に回す）</div>
+        </div>
+      </div>
+      <div class="card kouka">
+        <h2><span class="no">②③</span>目的別の並び順</h2>
+        <table>
+          <tr><th class="h">目的</th><th class="h">持ち帰るもの</th><th class="h">■要旨の下の並び順</th></tr>
+          <tr><th>判断</th><td>決める材料</td><td><span class="flow">前提→問題→対策案（推奨と理由）→期限の目安</span><br>根拠は対策案の「理由」に置く。発注者宛ては件名【ご相談】</td></tr>
+          <tr><th>把握</th><td>今の状況</td><td><span class="flow">現状→原因→対応状況→今後の予定</span><br>続報・完了報告・日報・月報</td></tr>
+          <tr><th>作業</th><td>自分がやること</td><td><span class="flow">依頼事項→相手の作業→背景（短く）→期限の目安</span><br>「誰が・何を」は独立した行に出す</td></tr>
+          <tr><th>受け止め</th><td>安心・納得</td><td><span class="flow">受け止め・お詫び→事実確認→対応方針→次の連絡</span><br>正論・改善案を先に出さない。お詫びは文章で</td></tr>
+        </table>
+        <p class="note" style="margin-top:0.8mm">冒頭の■要旨（結論と依頼の2行）はどの目的でも共通。経緯の時系列は本文の中心にせず、末尾3行までか別添に。</p>
+      </div>
+    </div>
+
+    <!-- 列2 -->
+    <div class="col">
+      <div class="card taisaku">
+        <h2><span class="no">書く</span>メール報告・返信の型</h2>
+        <table>
+          <tr><th>件名</th><td>【種別】＋日付＋対象＋状態。発注者への判断依頼は<b>【ご相談】</b>（【要判断】は社内上司宛てのみ）<br>例：【ご相談】12/15 B1機械室 漏水（応急済）<span class="tag">例</span></td></tr>
+          <tr><th>■要旨</th><td>本文1〜3行目に結論と依頼の2行。要旨には期限を入れず「ご検討をお願いいたします」で止める。</td></tr>
+          <tr><th>本文</th><td>左の並び順で、見出し【前提】【問題】【対策案】などで区切る。推奨は「←当方の推奨」。</td></tr>
+          <tr><th>期限</th><td>理由とセットで本文の最後に「目安」として書く。「〜までにご判断ください」の命令調にしない。</td></tr>
+          <tr><th>経緯</th><td>末尾か添付に回す。1メール1案件にする。</td></tr>
+          <tr><th>返信</th><td>相手の質問に<b>最初に答える</b>。質問が複数なら番号をそろえて答える。</td></tr>
+        </table>
+      </div>
+      <div class="card taisaku">
+        <h2><span class="no">文例</span>判断依頼メールの骨組み <span class="tag">例</span></h2>
+        <div class="skel">
+          件名：【ご相談】12/15 B1機械室 漏水（応急済）<br>
+          ■要旨　本復旧の費用負担区分のご相談です。ご検討をお願いいたします。<br>
+          【前提】12/15巡回時に配管から漏水。応急処置済み、影響なし。<br>
+          【問題】保守範囲内か修繕扱いかで、負担区分が変わります。<br>
+          【対策案】案A：部分交換　←当方の推奨<br>
+          　理由：同じ系統で前回も漏水あり（見積は別添）／案B：経過観察<br>
+          明日の業者手配に間に合わせるため、<b>12/18（金）頃まで</b>にお返事をいただけると助かります。<br>
+          次報：12/16 本復旧の結果をご報告します。
+        </div>
+      </div>
+      <div class="card keikaku">
+        <h2><span class="no">話す</span>口頭・対面の型</h2>
+        <ul>
+          <li><b>話す前に30秒メモ</b>：単語3つ（例「漏水・応急済・業者明日」）で時系列の垂れ流しを止める。</li>
+          <li><b>第一声で目的を宣言</b>：「今日はご判断いただきたい件が1つあります」「ご報告が2点です」。</li>
+          <li><b>急な電話・廊下での確認</b>：「結論 → まだ確認中のこと → 次に連絡する時刻」の3点で返す。わからないことはその場で作らない。</li>
+          <li><b>定例会議</b>：3分版で話し、1枚版を指しながら進める。</li>
+          <li><b>クレーム・面談</b>：まず最後まで聞く →「それはご不便でしたね」と受け止める → 事実確認 → 方針と次の連絡。</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 列3 -->
+    <div class="col">
+      <div class="card keikaku">
+        <h2><span class="no">圧縮</span>同じ中身を3サイズで持つ</h2>
+        <table>
+          <tr><th class="h">サイズ</th><th class="h">使う場面</th><th class="h">中身</th></tr>
+          <tr><th>30秒版</th><td>廊下・エレベーター・電話</td><td>結論＋相手にしてほしいこと</td></tr>
+          <tr><th>3分版</th><td>定例会議の口頭報告</td><td>目的別の並び順で要点3つ</td></tr>
+          <tr><th>1枚版</th><td>ポンチ絵・報告書・メール</td><td>3分版＋数字・根拠・期限・担当</td></tr>
+        </table>
+        <div class="ex"><span class="lb">30秒版の例 <span class="tag">例</span></span><br>「B1機械室で配管の漏水がありました。応急処置は済んでいて、本復旧は明日業者が入ります。ご判断いただきたいのは費用負担の区分の1点です。」</div>
+        <p class="note" style="margin-top:0.8mm">作る順番は30秒版が先。軸を決めてから3分版・1枚版に広げると内容がぶれない。</p>
+      </div>
+      <div class="card kadai">
+        <h2><span class="no">NG</span>伝わらない典型</h2>
+        <ul class="ng">
+          <li><b>時系列で全部話す</b>：情報の整理を相手の頭に丸投げしている。</li>
+          <li><b>全部盛り</b>：親切に見えて過積載。相手が判断材料を探す羽目になる。</li>
+          <li><b>目的が言えない</b>：「で、何をすればいいの？」と聞き返される。</li>
+          <li><b>共感が要る場面で正論</b>：問題解決のはずが事故処理になる。</li>
+          <li><b>補足を重ねる</b>：伝わっていないと焦って足すほど、さらに伝わらない。</li>
+        </ul>
+      </div>
+      <div class="card kouka">
+        <h2><span class="no">AI</span>Claudeに整えてもらう頼み方</h2>
+        <div class="ai">「下のメモを報告メールにして。<b>目的は判断依頼</b>、相手は発注者。件名は【ご相談】、要旨の下は<b>前提→問題→対策案（推奨と理由）</b>の順で、期限は理由付きで最後に。経緯は末尾に3行まで。最後に30秒版も付けて。」<br>＋ 音声メモ・箇条書きをそのまま貼る</div>
+        <p class="note" style="margin-top:0.6mm">①書き出しは人がやり、②目的と並び順は指示で渡す。③の並べ替えをAIに任せる。</p>
+      </div>
+      <div class="card risk">
+        <h2><span class="no">点検</span>送信前・発言前チェック</h2>
+        <ul class="chk">
+          <li>目的を1行で言えるか（判断／把握／作業／受け止め）</li>
+          <li>冒頭（第一声）に結論と目的があるか</li>
+          <li>依頼が独立行か。期限に理由が添えてあり命令調でないか</li>
+          <li>経緯の時系列が本文の中心になっていないか</li>
+          <li>相手が知らない略語・社内用語がないか</li>
+          <li>30秒版に縮めても意味が通るか</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>参考：シアニン「抜群に説明が上手い人の脳内の3つの違い」（X、2026年7月6日）／『考える技術・書く技術』B.ミント／『1分で話せ』伊藤羊一／『説明の一流、二流、三流』桐生稔</span>
+    <span>「例」は説明用の架空事例</span>
+  </div>
+</div>
+</body>
+</html>
