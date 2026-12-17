@@ -1,0 +1,9 @@
+# 2026-12-10 に Python 3.12 で動作確認したバージョンで固定。
+# 勝手に最新版が入って動かなくなるのを防ぐため、上げるときは動作確認してから。
+streamlit==1.68.0
+openai==3.66.0
+chromadb==1.5.9
+python-dotenv==1.2.4
+pymupdf==2.2
+python-docx==1.2.0
+openpyxl==3.1.5
